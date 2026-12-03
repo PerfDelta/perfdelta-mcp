@@ -81,6 +81,27 @@ Or as a plugin from this repository (reads the key from the environment variable
 }
 ```
 
+### Kiro
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=perfdelta&config=%7B%22url%22%3A%22https%3A%2F%2Fperfdelta.com%2Fapi%2Fmcp.php%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7BPERFDELTA_API_KEY%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+The link adds this server to Kiro and reads the key from the environment variable `PERFDELTA_API_KEY`. Manual setup (`~/.kiro/settings/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "perfdelta": {
+      "url": "https://perfdelta.com/api/mcp.php",
+      "headers": { "Authorization": "Bearer ${PERFDELTA_API_KEY}" }
+    }
+  }
+}
+```
+
+### Cline and other agents
+
+Step-by-step instructions for AI agents that install MCP servers themselves are in [llms-install.md](llms-install.md).
+
 ### Gemini CLI
 
 ```bash
@@ -145,6 +166,14 @@ curl -X POST -H "Authorization: Bearer YOUR_API_KEY" \
 ```
 
 Full reference: https://perfdelta.com/api-docs
+
+## Privacy and support
+
+- Privacy policy: https://perfdelta.com/privacy-policy
+- Terms: https://perfdelta.com/terms
+- Support: https://perfdelta.com/contact or info@perfdelta.com
+
+The server receives the URLs you ask it to scan and your API key. Scans of public websites use the Google PageSpeed Insights API and the Chrome UX Report.
 
 ## About
 
